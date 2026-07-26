@@ -272,6 +272,11 @@ tr:last-child td { border-bottom: none; }
   </div>
 
   <nav class="sidebar-nav">
+    <button class="nav-item" onclick="goHome()">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Home</span>
+      <span class="tooltip">Home</span>
+    </button>
     <div class="nav-section-label">Tools</div>
     <button class="nav-item active" onclick="switchPage('scanner', this)">
       <span class="nav-icon">🔍</span>
@@ -352,7 +357,11 @@ tr:last-child td { border-bottom: none; }
       <div class="user-avatar" id="userAvatar">?</div>
       <div class="user-details">
         <div class="user-email-text" id="userEmailText">Loading...</div>
-        <button class="btn-signout" onclick="signOut()">Sign out</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-signout" onclick="switchPage('account')">Account</button>
+          <span style="color:rgba(255,255,255,0.2);font-size:11px;">·</span>
+          <button class="btn-signout" onclick="signOut()">Sign out</button>
+        </div>
       </div>
     </div>
   </div>
@@ -676,6 +685,19 @@ tr:last-child td { border-bottom: none; }
         <div class="card-title">Holdings breakdown</div>
         <div id="purHoldings"></div>
 
+        <!-- DONATE -->
+        <div style="background:var(--green-subtle);border:1.5px solid var(--green-light);border-radius:14px;padding:18px;margin-top:16px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="font-size:28px;">🤲</div>
+            <div style="flex:1;">
+              <div style="font-weight:700;font-size:14px;color:var(--black);margin-bottom:2px;">Ready to purify your wealth?</div>
+              <div style="font-size:12px;color:var(--grey-500);">Donate directly to Islamic Relief UK — a Shariah-verified charity with a dedicated Zakat Advisory Board.</div>
+            </div>
+          </div>
+          <a href="https://www.islamic-relief.org.uk/donate/" target="_blank" rel="noopener" style="display:block;text-align:center;background:var(--green);color:white;padding:11px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;margin-top:14px;">Donate your purification amount →</a>
+          <div style="font-size:10px;color:#94A3B8;text-align:center;margin-top:8px;">Nuvara is not affiliated with Islamic Relief UK and does not process or hold any donations. You'll be taken to their official website to give directly.</div>
+        </div>
+
         <!-- LOCK EXPORT -->
         <div style="position:relative;margin-top:16px;">
           <button style="width:100%;padding:12px;background:var(--grey-100);border:1.5px solid var(--grey-200);border-radius:10px;font-size:14px;font-weight:600;color:var(--grey-400);cursor:not-allowed;font-family:Inter,sans-serif;">📥 Export annual report (Nuvara Plus)</button>
@@ -708,6 +730,19 @@ tr:last-child td { border-bottom: none; }
 
         <div style="background:#FEF3C7;border-radius:12px;padding:14px;margin-bottom:20px;font-size:12px;color:#92400E;line-height:1.7;">
           <strong>Important:</strong> This is an estimate. Zakat calculations vary by madhab. Consult a qualified Islamic scholar for your specific situation. Nisab threshold is approximately £4,500 based on gold price.
+        </div>
+
+        <!-- DONATE -->
+        <div style="background:var(--green-subtle);border:1.5px solid var(--green-light);border-radius:14px;padding:18px;margin-bottom:20px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="font-size:28px;">🤲</div>
+            <div style="flex:1;">
+              <div style="font-weight:700;font-size:14px;color:var(--black);margin-bottom:2px;">Ready to pay your zakat?</div>
+              <div style="font-size:12px;color:var(--grey-500);">Donate directly to Islamic Relief UK — a Shariah-verified charity with a dedicated Zakat Advisory Board.</div>
+            </div>
+          </div>
+          <a href="https://www.islamic-relief.org.uk/donate/" target="_blank" rel="noopener" style="display:block;text-align:center;background:var(--green);color:white;padding:11px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;margin-top:14px;">Donate your zakat →</a>
+          <div style="font-size:10px;color:#94A3B8;text-align:center;margin-top:8px;">Nuvara is not affiliated with Islamic Relief UK and does not process or hold any donations. You'll be taken to their official website to give directly.</div>
         </div>
 
         <!-- LOCK PDF DOWNLOAD -->
@@ -1324,6 +1359,9 @@ async function init() {
     await loadData();
     updateRightPanel();
     setTimeout(() => showOnboarding(), 800);
+    if (window.location.hash === '#account') {
+      switchPage('account');
+    }
   } catch (err) {
     console.error('Nuvara init error:', err);
     const overlay = document.getElementById('loadingOverlay');
