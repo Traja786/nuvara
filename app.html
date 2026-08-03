@@ -374,7 +374,7 @@ tr:last-child td { border-bottom: none; }
   <div id="page-scanner">
     <div class="page-header">
       <div>
-        <div class="page-title">🔍 Stock & ETF Scanner</div>
+        <div class="page-title" id="scannerGreeting">🔍 Stock & ETF Scanner</div>
         <div class="page-subtitle">Screen any stock or ETF for ethical compliance</div>
       </div>
     </div>
@@ -2771,6 +2771,26 @@ function updateGreetingWithName() {
   const emailTextEl = document.getElementById('userEmailText');
   if (avatarEl) avatarEl.textContent = avatarChar;
   if (emailTextEl) emailTextEl.textContent = displayName;
+  updateScannerGreeting();
+}
+
+function updateScannerGreeting() {
+  const el = document.getElementById('scannerGreeting');
+  if (!el) return;
+
+  const hour = new Date().getHours();
+  let timeGreeting;
+  if (hour < 5) timeGreeting = 'Still up';
+  else if (hour < 12) timeGreeting = 'Good morning';
+  else if (hour < 17) timeGreeting = 'Good afternoon';
+  else if (hour < 21) timeGreeting = 'Good evening';
+  else timeGreeting = 'Good evening';
+
+  if (userFirstName) {
+    el.textContent = timeGreeting + ', ' + userFirstName + ' 👋';
+  } else {
+    el.textContent = '🔍 Stock & ETF Scanner';
+  }
 }
 
 async function requestAccountPasswordReset() {
