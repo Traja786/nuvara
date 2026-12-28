@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zakat on Shares Calculator UK — Stocks, ETFs, ISA &amp; SIPP | Nuvara</title>
+<meta name="description" content="Free zakat on shares calculator for UK investors. Work out zakat on stocks, ETFs, ISAs and SIPPs using the two main scholarly methods, then check your holdings are halal." />
+<link rel="canonical" href="https://nuvara.co.uk/zakat-on-shares-calculator" />
+<meta property="og:title" content="Zakat on Shares Calculator UK" />
+<meta property="og:description" content="Free calculator for zakat on stocks, ETFs, ISAs and SIPPs. Two methods explained simply." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://nuvara.co.uk/zakat-on-shares-calculator" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much zakat do I pay on shares?","acceptedAnswer":{"@type":"Answer","text":"Zakat is 2.5% of your zakatable wealth once it has been above the nisab for a full lunar year. For shares held to trade, most scholars apply 2.5% to the full market value. For shares held long term, many scholars apply it only to the zakatable part of each company's assets, often estimated at around 25% to 30% of market value."}},
+{"@type":"Question","name":"Do I pay zakat on a stocks and shares ISA?","acceptedAnswer":{"@type":"Answer","text":"Yes. An ISA is only a tax wrapper, so zakat applies to the value of what is inside it in the same way as shares held in a general account."}},
+{"@type":"Question","name":"Do I pay zakat on my SIPP?","acceptedAnswer":{"@type":"Answer","text":"Scholars differ because a SIPP cannot normally be accessed until pension age. Some pay zakat on the accessible value each year, others wait until it can be withdrawn. Ask a scholar you trust."}},
+{"@type":"Question","name":"What is the nisab for zakat in 2027?","acceptedAnswer":{"@type":"Answer","text":"The silver nisab is 612.36 grams of silver, and the gold nisab is 87.48 grams of gold. Multiply by the current price per gram. Many UK scholars use the lower silver figure."}}
+]}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#F8FAFC;color:#0F172A;line-height:1.6}
+.container{max-width:680px;margin:0 auto;padding:24px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;background:white;border-bottom:1px solid #E2E8F0}
+.logo{font-family:'Sora',sans-serif;font-weight:800;font-size:19px;color:#0F172A;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo-dot{width:8px;height:8px;border-radius:50%;background:#0A7C5C}
+.nav-cta{background:#0A7C5C;color:white;padding:9px 18px;border-radius:100px;text-decoration:none;font-size:13px;font-weight:700}
+h1{font-family:'Sora',sans-serif;font-size:28px;font-weight:800;margin:20px 0 8px;line-height:1.2}
+h2{font-family:'Sora',sans-serif;font-size:19px;font-weight:800;margin:28px 0 10px}
+p.lead{font-size:16px;color:#475569;margin-bottom:20px}
+.card{background:white;border-radius:20px;padding:26px;box-shadow:0 1px 6px rgba(0,0,0,.06);border:1.5px solid #E2E8F0;margin-bottom:20px}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px;color:#334155}
+.hint{font-size:12px;color:#64748B;font-weight:400}
+input,select{width:100%;padding:12px 14px;border:1.5px solid #CBD5E1;border-radius:12px;font-size:16px;font-family:inherit;background:white}
+.result{background:#F0FDF9;border:1.5px solid #D1FAE5;border-radius:16px;padding:20px;margin-top:20px;display:none}
+.result .big{font-family:'Sora',sans-serif;font-size:32px;font-weight:800;color:#0A7C5C}
+.result .sub{font-size:14px;color:#334155;margin-top:6px}
+.btn{width:100%;margin-top:20px;background:#0A7C5C;color:white;border:0;padding:14px;border-radius:100px;font-weight:700;font-size:15px;cursor:pointer}
+.note{font-size:13px;color:#64748B;margin-top:10px}
+ul{padding-left:20px;margin:8px 0;color:#334155;font-size:15px}
+li{margin-bottom:6px}
+p{font-size:15px;color:#334155;margin-bottom:10px}
+details{border-bottom:1px solid #E2E8F0;padding:12px 0}
+summary{font-weight:700;font-size:15px;cursor:pointer}
+details p{margin-top:8px}
+.cta-box{text-align:center;padding:28px 24px;background:#0F172A;border-radius:20px;color:white;margin-top:28px}
+.cta-box h2{color:white;margin:0 0 8px}
+.cta-box p{color:#94A3B8;margin-bottom:18px}
+.cta-btn{display:inline-block;background:#0A7C5C;color:white;padding:13px 28px;border-radius:100px;text-decoration:none;font-weight:700;font-size:14px}
+footer{text-align:center;padding:32px 24px;font-size:12px;color:#94A3B8}
+footer a{color:#64748B}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="/"><span class="logo-dot"></span>Nuvara</a><a class="nav-cta" href="/">Screen a stock</a></nav>
+<div class="container">
+<h1>Zakat on Shares Calculator (UK)</h1>
+<p class="lead">Work out zakat on stocks, ETFs, ISAs and SIPPs in under a minute. Free, no sign-up, nothing stored.</p>
+
+<div class="card">
+<label>Total value of your shares and ETFs (£) <span class="hint">include ISA and general accounts</span></label>
+<input id="shares" type="number" inputmode="decimal" placeholder="e.g. 20000" />
+
+<label>How do you hold them?</label>
+<select id="method">
+<option value="full">Trading / short-term (zakat on full market value)</option>
+<option value="long">Long-term investing (zakat on the zakatable part, about 30%)</option>
+</select>
+
+<label>Other zakatable wealth (£) <span class="hint">cash, savings, gold, silver, money owed to you</span></label>
+<input id="other" type="number" inputmode="decimal" placeholder="e.g. 5000" />
+
+<label>Debts due now (£) <span class="hint">short-term debts and bills you owe</span></label>
+<input id="debts" type="number" inputmode="decimal" placeholder="e.g. 1000" />
+
+<label>Current silver price (£ per gram) <span class="hint">look up today's price; nisab = 612.36g of silver</span></label>
+<input id="silver" type="number" inputmode="decimal" step="0.01" placeholder="e.g. 0.80" />
+
+<button class="btn" onclick="calc()">Calculate my zakat</button>
+
+<div class="result" id="result">
+<div class="big" id="zakat"></div>
+<div class="sub" id="detail"></div>
+</div>
+<p class="note">A guide only, not religious advice. Your wealth must have stayed above the nisab for a full lunar year. Ask a scholar you trust about your situation.</p>
+</div>
+
+<h2>Two ways scholars calculate zakat on shares</h2>
+<p><strong>1. Trading shares:</strong> if you buy to sell for profit, shares are treated like stock in trade. Zakat is 2.5% of the full market value.</p>
+<p><strong>2. Long-term investing:</strong> if you hold for dividends and growth, many scholars say zakat is due on your share of each company's zakatable assets (cash, stock, receivables), not its factories or equipment. As a rule of thumb that is roughly 25% to 30% of market value. The calculator uses 30% to stay on the safe side.</p>
+
+<h2>ISAs, SIPPs and accounts</h2>
+<ul>
+<li><strong>Stocks and shares ISA:</strong> zakat applies. The ISA is just a tax wrapper.</li>
+<li><strong>General investment account:</strong> same as an ISA.</li>
+<li><strong>SIPP:</strong> scholars differ because you can't access it until pension age. Some pay yearly on the accessible value, others wait until withdrawal.</li>
+</ul>
+
+<h2>Common questions</h2>
+<details><summary>What is the nisab?</summary><p>The silver nisab is 612.36g of silver and the gold nisab is 87.48g of gold, multiplied by today's price per gram. Many scholars use silver because it is the lower threshold.</p></details>
+<details><summary>Is zakat different from purification?</summary><p>Yes. Zakat is a yearly obligation on your wealth. Purification is giving away the small part of dividends that came from impermissible income. You may owe both. Nuvara shows a purification estimate on every stock result.</p></details>
+<details><summary>Should I check my holdings are halal first?</summary><p>That's the other half of the picture. Paste your holdings into Nuvara and we'll screen every position against AAOIFI-aligned thresholds.</p></details>
+
+<div class="cta-box">
+<h2>Are your investments halal?</h2>
+<p>Screen any stock or ETF free, with purification estimates built in.</p>
+<a class="cta-btn" href="/">Screen a stock</a>
+</div>
+</div>
+<footer><a href="/">Nuvara</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a><br/>Educational tool, not financial or religious advice.</footer>
+<script>
+function v(id){var n=parseFloat(document.getElementById(id).value);return isNaN(n)?0:n}
+function f(n){return '£'+n.toLocaleString('en-GB',{maximumFractionDigits:2,minimumFractionDigits:2})}
+function calc(){
+ var s=v('shares'),o=v('other'),d=v('debts'),p=v('silver');
+ var zs=document.getElementById('method').value==='full'?s:s*0.30;
+ var total=Math.max(zs+o-d,0), nisab=612.36*p;
+ var r=document.getElementById('result'),z=document.getElementById('zakat'),det=document.getElementById('detail');
+ r.style.display='block';
+ if(!p){z.textContent='Add the silver price';det.textContent='We need it to work out the nisab threshold.';return}
+ if(total<nisab){z.textContent='£0.00';det.textContent='Your zakatable wealth ('+f(total)+') is below the nisab ('+f(nisab)+'), so zakat is not due.';return}
+ z.textContent=f(total*0.025);
+ det.textContent='2.5% of '+f(total)+' zakatable wealth. Nisab used: '+f(nisab)+'.';
+}
+</script>
+</body>
+</html>
